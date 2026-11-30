@@ -68,12 +68,16 @@ Usuário → Web/Chatbot → API REST → Regras de Negócio → Banco de Dados 
 projeto-hemobit/
 ├── src/main/java/com/hemobit/hemobit/
 │   ├── aed/              # Algoritmos e Estruturas de Dados
-│   ├── controller/       # Endpoints REST
-│   ├── domain/           # Entidades JPA
+│   ├── benchmark/        # Benchmark de detecção de vencimento
+│   ├── observabilidade/  # Métricas do estoque para o Prometheus e o Grafana
 │   ├── rede/             # Métricas de rede e painel de monitoramento
-│   ├── repository/       # Repositórios Spring Data
-│   ├── service/          # Regras de negócio
-│   └── telemetria/       # Simulador e ingestão de telemetria
+│   ├── telemetria/       # Simulador e ingestão de telemetria
+│   ├── util/             # Utilitários
+│   └── <contexto>/       # estoque, requisicao, expedicao, captacao, indicadores, compartilhado
+│       ├── apresentacao/       # Controllers
+│       ├── negocio/aplicacao/  # Serviços e DTOs
+│       ├── negocio/dominio/    # Entidades, objetos de valor e regras
+│       └── dados/              # Repositórios Spring Data
 ├── src/main/resources/
 ├── src/test/             # Testes automatizados
 ├── docs/
@@ -631,6 +635,7 @@ Planejamento do **Hemobit** com DDD (subdomínios, bounded contexts, glossário 
 Plano para a entrega de 26/11 e a entrega final de 01/12: modelagem rica do domínio, arquitetura em camadas e Clean Architecture, cobertura de testes atual e planejada, e especificações SDD.
 
 - [Planejamento da refatoração](./docs/so/planejamento-refatoracao.md)
+- [Estrutura de pacotes por contexto e regras de arquitetura (ArchUnit)](./docs/so/estrutura-implementada.md)
 - [Especificações SDD](./docs/specs/README.md)
 - Cobertura de testes (JaCoCo): publicada no resumo de cada execução do CI e no artefato `relatorio-jacoco`.
 

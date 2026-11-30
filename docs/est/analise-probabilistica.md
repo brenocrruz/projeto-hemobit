@@ -135,8 +135,8 @@ Os campos da seção 5 devem ser preenchidos após executar a aplicação com a 
 | Parte | Arquivo |
 |---|---|
 | Fórmulas | `src/main/java/com/hemobit/hemobit/util/EstatisticaUtil.java` |
-| Consultas ao banco | `src/main/java/com/hemobit/hemobit/repository/AnaliseRepository.java` |
-| Regras e parâmetros | `src/main/java/com/hemobit/hemobit/service/AnaliseProbabilisticaService.java` |
+| Consultas ao banco | `src/main/java/com/hemobit/hemobit/indicadores/dados/AnaliseRepository.java` |
+| Regras e parâmetros | `src/main/java/com/hemobit/hemobit/indicadores/negocio/aplicacao/AnaliseProbabilisticaService.java` |
 | Endpoint | `GET /api/analise/probabilistica` (`AnaliseProbabilisticaController.java`) |
 | Painel | `src/main/resources/static/painel-estatistico.html` |
 | Testes das fórmulas | `src/test/java/com/hemobit/hemobit/util/EstatisticaUtilTest.java` |

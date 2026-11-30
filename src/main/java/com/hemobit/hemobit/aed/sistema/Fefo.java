@@ -1,6 +1,6 @@
 package com.hemobit.hemobit.aed.sistema;
 
-import com.hemobit.hemobit.domain.Hemocomponente;
+import com.hemobit.hemobit.estoque.negocio.dominio.Hemocomponente;
 
 public class Fefo {
     

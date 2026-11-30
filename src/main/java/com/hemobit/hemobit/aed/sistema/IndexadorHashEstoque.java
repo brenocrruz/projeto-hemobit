@@ -1,7 +1,7 @@
 package com.hemobit.hemobit.aed.sistema;
 
-import com.hemobit.hemobit.domain.Hemocomponente;
-import com.hemobit.hemobit.domain.TipoSanguineo;
+import com.hemobit.hemobit.estoque.negocio.dominio.Hemocomponente;
+import com.hemobit.hemobit.compartilhado.negocio.dominio.TipoSanguineo;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import com.hemobit.hemobit.expedicao.negocio.dominio.Veiculo;
 
 /**
  * Simula os veículos de transporte enviando telemetria (GPS + temperatura + timestamp) por HTTP

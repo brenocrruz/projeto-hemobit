@@ -1,8 +1,8 @@
 package com.hemobit.hemobit.aed;
 
-import com.hemobit.hemobit.domain.Doacao;
-import com.hemobit.hemobit.domain.Doador;
-import com.hemobit.hemobit.domain.TipoSanguineo;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doacao;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doador;
+import com.hemobit.hemobit.compartilhado.negocio.dominio.TipoSanguineo;
 import java.time.LocalDateTime;
 import java.util.List;
 

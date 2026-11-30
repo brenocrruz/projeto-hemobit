@@ -1,15 +1,15 @@
 package com.hemobit.hemobit.bdd;
 
-import com.hemobit.hemobit.domain.Doacao;
-import com.hemobit.hemobit.domain.Doador;
-import com.hemobit.hemobit.domain.Hemocomponente;
-import com.hemobit.hemobit.domain.Prioridade;
-import com.hemobit.hemobit.domain.Solicitacao;
-import com.hemobit.hemobit.domain.StatusHemocomponente;
-import com.hemobit.hemobit.domain.TipoHemocomponente;
-import com.hemobit.hemobit.domain.TipoSanguineo;
-import com.hemobit.hemobit.domain.UnidadeSaude;
-import com.hemobit.hemobit.service.CompatibilidadeService;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doacao;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doador;
+import com.hemobit.hemobit.estoque.negocio.dominio.Hemocomponente;
+import com.hemobit.hemobit.requisicao.negocio.dominio.Prioridade;
+import com.hemobit.hemobit.requisicao.negocio.dominio.Solicitacao;
+import com.hemobit.hemobit.estoque.negocio.dominio.StatusHemocomponente;
+import com.hemobit.hemobit.estoque.negocio.dominio.TipoHemocomponente;
+import com.hemobit.hemobit.compartilhado.negocio.dominio.TipoSanguineo;
+import com.hemobit.hemobit.compartilhado.negocio.dominio.UnidadeSaude;
+import com.hemobit.hemobit.compartilhado.negocio.aplicacao.CompatibilidadeService;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
