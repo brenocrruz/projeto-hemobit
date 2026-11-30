@@ -2,7 +2,7 @@ package com.hemobit.hemobit.aed;
 
 import com.hemobit.hemobit.aed.estruturas.TabelaHashEstoque;
 import com.hemobit.hemobit.aed.estruturas.Grafo;
-import com.hemobit.hemobit.domain.Doacao;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doacao;
 import java.util.List;
 
 public class GerenciadorHemocentro {

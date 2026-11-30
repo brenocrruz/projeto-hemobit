@@ -1,6 +1,6 @@
 package com.hemobit.hemobit.aed.estruturas;
 
-import com.hemobit.hemobit.domain.Doacao;
+import com.hemobit.hemobit.captacao.negocio.dominio.Doacao;
 
 public class FilaFEFO {
     

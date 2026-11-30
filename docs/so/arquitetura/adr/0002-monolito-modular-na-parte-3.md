@@ -1,6 +1,6 @@
 # ADR 0002: Monólito modular na implementação da Parte 3
 
-Status: proposto
+Status: aceito e implementado na Parte 3
 
 ## Contexto
 
@@ -15,3 +15,7 @@ Implementar a Parte 3 como **monólito modular**: pacotes por contexto e por cam
 - **Melhora:** transação única e consistência forte no atendimento; um pipeline e um deploy; menor custo e menor risco de falha de rede no prazo da entrega; as fronteiras por contexto deixam a extração futura de serviços mais barata.
 - **Piora:** todo o sistema escala junto, e uma falha em um módulo pode afetar a instância inteira; a disciplina de fronteiras depende dos testes de arquitetura, e não da separação física.
 - **Alternativa descartada:** implementar já Requisição e Estoque como dois serviços com broker. O ganho de escala não aparece na carga atual, e a complexidade de saga, outbox e operação em duas semanas colocaria em risco a entrega.
+
+## Implementação
+
+A estrutura por contexto e por camada foi aplicada ao código e é verificada pelo `ArquiteturaTest` (ArchUnit) a cada execução do CI. A árvore de pacotes, as regras e os desvios conhecidos estão em [estrutura-implementada.md](../../estrutura-implementada.md).
