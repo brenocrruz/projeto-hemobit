@@ -96,7 +96,29 @@ projeto-hemobit/
 ├── compose.yaml          # Orquestração dos containers
 └── Dockerfile            # Build multi-stage da aplicação
 ```
+### Contextos e camadas
 
+O código está organizado em pacotes por contexto delimitado (`estoque`, `requisicao`, `expedicao`, `captacao`, `indicadores` e `compartilhado`). Dentro de cada contexto há quatro camadas: `apresentacao` (controllers), `negocio.aplicacao` (serviços), `negocio.dominio` (entidades, objetos de valor e regras) e `dados` (repositórios). O mapa completo e as regras de dependência estão em [docs/so/estrutura-implementada.md](./docs/so/estrutura-implementada.md).
+
+As regras são verificadas automaticamente pelo `ArquiteturaTest` (ArchUnit), que roda no `mvn verify` do CI: o domínio não depende de Spring nem de outras camadas, `compartilhado` não depende de nenhum contexto, `captacao` e `expedicao` só dependem de `compartilhado`, e nenhum contexto depende de `indicadores`.
+
+### Desvios conhecidos
+
+- **Estoque e requisição:** `estoque` conhece `requisicao` apenas pela reserva da bolsa (`Hemocomponente` aponta para `Solicitacao`). É o único acoplamento entre os dois contextos e está coberto por uma regra do `ArquiteturaTest`.
+- **Controllers com acesso a repositórios:** `EstoqueOpcoesController`, `RotaApiController`, `DashboardContagensController` e `IndicadoresController` leem repositórios diretamente, sem serviço de aplicação. A exceção é declarada no teste de arquitetura.
+- **JPA no domínio:** as entidades usam anotações JPA. O domínio não depende de Spring, mas depende de `jakarta.persistence`.
+
+### TDD e BDD
+
+O pipeline roda os cenários Cucumber (`src/test/resources/features`) e os testes unitários no job `build`; sem ele verde, a `main` não aceita o merge. O ciclo vermelho → verde → refatorar da regra "solicitação já atendida não pode ser cancelada" está no PR #31, em três commits: o cenário falhando, a implementação mínima e a extração de `validarTransicao`.
+
+### Deploy e smoke test
+
+Cada merge na `main` publica no Render. O workflow [`smoke-test.yml`](.github/workflows/smoke-test.yml) espera o deploy e verifica se `https://hemobit.onrender.com/` responde HTTP 200. Ele não confirma sozinho qual versão está no ar.
+
+### Uso de IA
+
+Usamos o Claude como assistente de desenvolvimento. Neste entregável ele ajudou na reorganização em pacotes por contexto (script de movimentação e ajuste de imports), na escrita do `ArquiteturaTest`, no cenário e nos testes do ciclo TDD e no workflow do smoke test. Todo código gerado foi revisado e executado por nós (`./mvnw verify`), e os commits e PRs foram feitos pelos integrantes do grupo.
 ---
 
 ## 🛠️ Tecnologias
