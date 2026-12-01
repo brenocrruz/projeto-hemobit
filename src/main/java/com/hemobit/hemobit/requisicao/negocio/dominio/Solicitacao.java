@@ -93,7 +93,14 @@ public class Solicitacao {
         this.prioridade = novaPrioridade;
     }
 
-    public StatusSolicitacao mudarStatus(StatusSolicitacao novoStatus) {
+     public StatusSolicitacao mudarStatus(StatusSolicitacao novoStatus) {
+        validarTransicao(novoStatus);
+        StatusSolicitacao anterior = status;
+        this.status = novoStatus;
+        return anterior;
+    }
+
+    private void validarTransicao(StatusSolicitacao novoStatus) {
         if (novoStatus == null) {
             throw new IllegalArgumentException("Informe o novo status da solicitação.");
         }
@@ -109,9 +116,6 @@ public class Solicitacao {
         if (!status.podeIrPara(novoStatus)) {
             throw new IllegalStateException("Transição de status inválida: " + status + " -> " + novoStatus + ".");
         }
-        StatusSolicitacao anterior = status;
-        this.status = novoStatus;
-        return anterior;
     }
 
     public List<Hemocomponente> atender(List<Hemocomponente> candidatas,
