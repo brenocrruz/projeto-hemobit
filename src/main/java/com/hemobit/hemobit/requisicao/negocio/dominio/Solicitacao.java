@@ -97,6 +97,9 @@ public class Solicitacao {
         if (novoStatus == null) {
             throw new IllegalArgumentException("Informe o novo status da solicitação.");
         }
+        if (status == StatusSolicitacao.ATENDIDA && novoStatus == StatusSolicitacao.CANCELADA) {
+            throw new IllegalStateException("Solicitação já atendida não pode ser cancelada.");
+        }
         if (status.isFinalizada()) {
             throw new IllegalStateException("Não é permitido alterar o status de solicitações já finalizadas.");
         }
