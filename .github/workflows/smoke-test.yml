@@ -1,0 +1,41 @@
+name: Smoke test pos-deploy
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  URL_PRODUCAO: https://hemobit.onrender.com
+  ESPERA_INICIAL_SEGUNDOS: 240
+  TENTATIVAS: 30
+  INTERVALO_SEGUNDOS: 20
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Aguardar o deploy do Render
+      if: github.event_name == 'push'
+      run: sleep "$ESPERA_INICIAL_SEGUNDOS"
+    - name: Verificar a aplicacao em producao
+      run: |
+        for i in $(seq 1 "$TENTATIVAS"); do
+          CODIGO=$(curl -s -o corpo.html -w '%{http_code}' --max-time 30 "$URL_PRODUCAO/" || true)
+          echo "Tentativa $i: HTTP $CODIGO"
+          if [ "$CODIGO" = "200" ] && [ -s corpo.html ]; then
+            {
+              echo "### Smoke test pos-deploy"
+              echo ""
+              echo "| Verificacao | Resultado |"
+              echo "|---|---|"
+              echo "| GET $URL_PRODUCAO/ | HTTP $CODIGO |"
+              echo "| Commit verificado | ${GITHUB_SHA::7} |"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          sleep "$INTERVALO_SEGUNDOS"
+        done
+        echo "A aplicacao nao respondeu 200 em $URL_PRODUCAO/ apos $TENTATIVAS tentativas"
+        exit 1
