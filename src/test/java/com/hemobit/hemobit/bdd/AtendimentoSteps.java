@@ -5,6 +5,7 @@ import com.hemobit.hemobit.captacao.negocio.dominio.Doador;
 import com.hemobit.hemobit.estoque.negocio.dominio.Hemocomponente;
 import com.hemobit.hemobit.requisicao.negocio.dominio.Prioridade;
 import com.hemobit.hemobit.requisicao.negocio.dominio.Solicitacao;
+import com.hemobit.hemobit.requisicao.negocio.dominio.StatusSolicitacao;
 import com.hemobit.hemobit.estoque.negocio.dominio.StatusHemocomponente;
 import com.hemobit.hemobit.estoque.negocio.dominio.TipoHemocomponente;
 import com.hemobit.hemobit.compartilhado.negocio.dominio.TipoSanguineo;
@@ -14,6 +15,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import com.hemobit.hemobit.requisicao.negocio.dominio.StatusSolicitacao;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -97,6 +99,24 @@ public class AtendimentoSteps {
 
     @Then("o pedido é recusado com a mensagem {string}")
     public void oPedidoERecusado(String mensagem) {
+        assertEquals(mensagem, erro);
+    }
+        @Given("a solicitação já foi atendida")
+    public void aSolicitacaoJaFoiAtendida() {
+        aSolicitacaoEAtendida();
+    }
+
+    @When("tento cancelar a solicitação")
+    public void tentoCancelarASolicitacao() {
+        try {
+            solicitacao.mudarStatus(StatusSolicitacao.CANCELADA);
+        } catch (IllegalStateException e) {
+            erro = e.getMessage();
+        }
+    }
+
+    @Then("o cancelamento é recusado com a mensagem {string}")
+    public void oCancelamentoERecusado(String mensagem) {
         assertEquals(mensagem, erro);
     }
 

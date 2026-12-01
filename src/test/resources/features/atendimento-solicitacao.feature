@@ -32,3 +32,13 @@ Funcionalidade: Atendimento de solicitação de hemocomponentes
   Cenário: Recusar solicitação acima do limite por pedido
     Quando tento abrir uma solicitação de 51 bolsas de concentrado de hemácias para paciente "A_POSITIVO"
     Então o pedido é recusado com a mensagem "A quantidade máxima por solicitação é 50."
+
+  Cenário: Recusar o cancelamento de uma solicitação já atendida
+    Dado uma solicitação de 1 bolsas de concentrado de hemácias para paciente "A_POSITIVO"
+    E as seguintes bolsas disponíveis em ordem de validade:
+      | codigo | tipoSanguineo |
+      | A-001  | A_POSITIVO    |
+    E a solicitação já foi atendida
+    Quando tento cancelar a solicitação
+    Então o cancelamento é recusado com a mensagem "Solicitação já atendida não pode ser cancelada."
+    E a solicitação fica com status "ATENDIDA"
